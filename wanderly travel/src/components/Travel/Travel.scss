@@ -1,0 +1,241 @@
+main {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+
+  .travel-main {
+    position: absolute;
+    top: -80px;
+    z-index: 2;
+    width: min(1120px, 80%);
+    min-height: 100px;
+    padding-bottom: 24px;
+    background-color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+
+    .upper-travel {
+      display: flex;
+      gap: 1rem;
+      padding: 10px 20px;
+      border-bottom: 1px solid #e7ebf2;
+
+      .flights,
+      .hotels,
+      .tours,
+      .packages {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 15px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: #4e5563;
+        cursor: pointer;
+        font: inherit;
+        transition: all 0.3s ease;
+
+        i {
+          font-size: 1.2rem;
+        }
+
+        p {
+          font-weight: 600;
+        }
+
+        &:hover,
+        &:focus-visible {
+          background-color: #bfe0fa;
+          color: #002ccc;
+          outline: none;
+        }
+      }
+    }
+
+    .bottom-travel {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1fr 1fr 1.35fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 24px 20px 0;
+    }
+
+    .travel-field {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-control {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: stretch;
+      min-width: 0;
+      min-height: 66px;
+      padding: 9px 12px 8px;
+      border: 1px solid #e2e7ef;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #536dfe;
+      transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+
+      &:focus-within {
+        border-color: #536dfe;
+        box-shadow: 0 0 0 3px rgba(83, 109, 254, 0.14);
+      }
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 4px;
+      color: #687386;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .field-input {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 8px;
+
+      i {
+        flex-shrink: 0;
+        margin-left: auto;
+        color: #536dfe;
+        font-size: 1.15rem;
+        cursor: pointer;
+      }
+
+      input,
+      select {
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: #202939;
+        font: inherit;
+        font-size: 0.88rem;
+        cursor: text;
+
+        &::placeholder {
+          color: #9aa4b2;
+        }
+      }
+
+      input[type="date"] {
+        cursor: pointer;
+      }
+
+      input[type="date"]::-webkit-calendar-picker-indicator {
+        opacity: 0;
+        cursor: pointer;
+      }
+
+      select {
+        appearance: none;
+        cursor: pointer;
+      }
+    }
+
+    .button-travel {
+      .button-travel,
+      button {
+        border: 0;
+      }
+
+      button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 66px;
+        padding: 0 22px;
+        border-radius: 10px;
+        background: #536dfe;
+        color: #fff;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+        box-shadow: 0 8px 18px rgba(83, 109, 254, 0.28);
+        transition:
+          background-color 180ms ease,
+          transform 180ms ease;
+
+        i {
+          font-size: 1.1rem;
+        }
+
+        &:hover {
+          background: #4058e8;
+          transform: translateY(-2px);
+        }
+
+        &:focus-visible {
+          outline: 3px solid rgba(83, 109, 254, 0.3);
+          outline-offset: 3px;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 1050px) {
+    .travel-main {
+      width: calc(100% - 32px);
+
+      .bottom-travel {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .button-travel {
+        grid-column: span 3;
+
+        button {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    .travel-main {
+      position: relative;
+      top: -50px;
+      width: calc(100% - 24px);
+
+      .upper-travel {
+        gap: 4px;
+        overflow-x: auto;
+        padding: 10px;
+
+        .flights,
+        .hotels,
+        .tours,
+        .packages {
+          flex-shrink: 0;
+          padding: 9px 10px;
+          font-size: 0.85rem;
+        }
+      }
+
+      .bottom-travel {
+        grid-template-columns: 1fr;
+        padding: 18px 14px 0;
+      }
+
+      .button-travel {
+        grid-column: auto;
+      }
+    }
+  }
+}
