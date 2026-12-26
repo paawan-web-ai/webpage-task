@@ -1,0 +1,203 @@
+@mixin flex-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin tablet {
+  @media (max-width: 1202px) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: 964px) {
+    @content;
+  }
+}
+
+nav {
+  @include flex-box;
+  padding: 15px 25px;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  top: 100%;
+  position: absolute;
+  top: 0;
+  z-index: 10;
+  color: white;
+
+  .nav-menu {
+    display: flex;
+    justify-content: space-between;
+    gap: 3.6rem;
+
+    a {
+      color: white;
+      text-decoration: none;
+
+      font-weight: 600;
+    }
+  }
+
+  .nav-contact {
+    @include flex-box();
+    gap: 3rem;
+
+    .phone {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      .mobile-logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgb(78, 78, 181);
+        width: 50px;
+        height: 50px;
+        font-size: 25px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+    }
+
+    .login {
+      .login-logo {
+        width: 50px;
+        height: 50px;
+        background-color: rgb(78, 78, 181);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 25px;
+        border-radius: 50%;
+      }
+    }
+  }
+
+  .hamburger {
+    display: none;
+  }
+
+  // Tablet responsive
+  @include tablet {
+    padding: 15px;
+
+    .nav-menu {
+      gap: 1.5rem;
+    }
+
+    .nav-contact {
+      gap: 1.5rem;
+    }
+  }
+
+  // Mobile responsive
+  @include mobile {
+    padding: 12px 15px;
+
+    .nav-menu {
+      display: none;
+      position: absolute;
+      top: 150px;
+      left: 0;
+      width: 100%;
+      background: white;
+      padding: 20px;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 100;
+      box-sizing: border-box;
+
+      border-bottom: 0.2px solid rgba(128, 128, 128, 0.207);
+      .nav-menu,
+      a:hover {
+        background-color: rgb(184, 228, 232);
+      }
+
+      &.active {
+        display: flex;
+      }
+
+      a {
+        padding: 10px;
+        text-align: center;
+        color: black;
+      }
+    }
+
+    .nav-contact {
+      display: none;
+
+      &.active {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 100;
+        width: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+        justify-content: space-around;
+        align-items: center;
+        gap: 20px;
+        background-color: #fff;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        border-top: 1px solid #eee;
+
+        color: black;
+        .phone {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+
+          .mobile-logo {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: rgb(199, 199, 255);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            cursor: pointer;
+          }
+
+          .call-para {
+            cursor: pointer;
+            p {
+              margin: 3px 0;
+              font-size: 14px;
+            }
+          }
+        }
+
+        .login-logo {
+          width: 45px;
+          height: 45px;
+          border-radius: 50%;
+          background-color: rgb(199, 199, 255);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-size: 22px;
+          cursor: pointer;
+        }
+      }
+    }
+
+    .hamburger {
+      display: block;
+      border: none;
+      background: rgb(199, 199, 255);
+      color: black;
+      font-size: 28px;
+      width: 45px;
+      height: 45px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  }
+}

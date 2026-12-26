@@ -1,0 +1,140 @@
+.header-background {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 620px;
+  height: min(100vh, 760px);
+  overflow: hidden;
+  background-image:
+    linear-gradient(90deg, rgba(10, 23, 38, 0.78) 0%, rgba(10, 23, 38, 0.45) 48%, rgba(10, 23, 38, 0.12) 100%),
+    url("../../../public/diego-marin-ZVCLybaw-M4-unsplash.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  .header-text {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+    padding-top: 4rem;
+    color: #fff;
+
+    > p:first-child {
+      margin: 0;
+      color: #b9d9ff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      line-height: 1.5;
+    }
+
+    .header-title {
+      margin-top: 1rem;
+
+      h1,
+      h2 {
+        margin: 0;
+        font-size: clamp(3.25rem, 6vw, 5.25rem);
+        font-weight: 800;
+        letter-spacing: -0.055em;
+        line-height: 0.98;
+      }
+
+      h2 {
+        color: #c9e4ff;
+      }
+    }
+
+    > p:last-of-type {
+      width: min(100%, 480px);
+      margin: 1.75rem 0 0;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    button {
+      margin-top: 2rem;
+      padding: 0.9rem 1.6rem;
+      border: 0;
+      border-radius: 999px;
+      background: #536dfe;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(24, 50, 140, 0.35);
+      transition:
+        background-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+
+      &:hover {
+        background: #4058e8;
+        box-shadow: 0 14px 28px rgba(24, 50, 140, 0.42);
+        transform: translateY(-2px);
+      }
+
+      &:focus-visible {
+        outline: 3px solid rgba(201, 228, 255, 0.9);
+        outline-offset: 4px;
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    min-height: 560px;
+    height: 100svh;
+    background-position: 62% center;
+
+    .header-text {
+      width: min(100% - 32px, 560px);
+      padding-top: 3rem;
+
+      .header-title {
+        h1,
+        h2 {
+          font-size: clamp(2.75rem, 12vw, 4.25rem);
+        }
+      }
+
+      > p:last-of-type {
+        margin-top: 1.35rem;
+        font-size: 0.98rem;
+      }
+
+      button {
+        margin-top: 1.6rem;
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    .header-text {
+      > p:first-child {
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+      }
+
+      .header-title {
+        margin-top: 0.75rem;
+
+        h1,
+        h2 {
+          font-size: clamp(2.45rem, 12vw, 3.4rem);
+        }
+      }
+    }
+  }
+}
